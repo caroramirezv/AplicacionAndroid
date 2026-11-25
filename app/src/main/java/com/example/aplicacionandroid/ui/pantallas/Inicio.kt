@@ -15,8 +15,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -24,11 +25,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.aplicacionandroid.model.EstadoAplicacion
 import com.example.aplicacionandroid.ui.componentes.IconoCircular
 import com.example.aplicacionandroid.ui.componentes.TituloPantalla
 import com.example.aplicacionandroid.ui.navegacion.Ruta
@@ -40,9 +44,14 @@ import com.example.aplicacionandroid.ui.theme.PaletaNaranja
 import com.example.aplicacionandroid.ui.theme.PaletaTarjeta
 import com.example.aplicacionandroid.ui.theme.PaletaVerde
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
+import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
 @Composable
-fun Inicio(onIr: (String) -> Unit) {
+fun Inicio(vm: ApplicationViewModel, onIr: (String) -> Unit) {
+    val alumnos by vm.alumnos.collectAsState()
+    val aplicaciones by vm.aplicaciones.collectAsState()
+    val instrumentos by vm.instrumentos.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -52,6 +61,24 @@ fun Inicio(onIr: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         TituloPantalla("Panel de psicólogo PIE")
+
+        Text(
+            text = "Hola, ${vm.usuario}",
+            style = MaterialTheme.typography.titleMedium,
+            color = TextoSecundario,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp)
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            Dato("Alumnos", alumnos.size.toString(), Modifier.weight(1f))
+            Dato("Materiales", instrumentos.size.toString(), Modifier.weight(1f))
+            Dato(
+                "Por revisar",
+                aplicaciones.count { it.estado == EstadoAplicacion.FINALIZADA }.toString(),
+                Modifier.weight(1f)
+            )
+        }
 
         Text(
             text = "Acciones principales",
@@ -64,34 +91,56 @@ fun Inicio(onIr: (String) -> Unit) {
         TarjetaAccion(
             icono = Icons.Default.AddCircle,
             titulo = "Nueva aplicación",
-            descripcion = "Asigna un instrumento a un estudiante",
+            descripcion = "Asigna un instrumento a un alumno y genera su código",
             paleta = PaletaAzul,
             onClick = { onIr(Ruta.Nueva.ruta) }
         )
         TarjetaAccion(
+            icono = Icons.Default.Groups,
+            titulo = "Alumnos",
+            descripcion = "Registra y administra los perfiles de alumnos",
+            paleta = PaletaMorada,
+            onClick = { onIr(Ruta.Alumnos.ruta) }
+        )
+        TarjetaAccion(
             icono = Icons.AutoMirrored.Filled.List,
-            titulo = "Catálogo de instrumentos",
-            descripcion = "Revisa los instrumentos disponibles",
+            titulo = "Materiales de evaluación",
+            descripcion = "Crea y modifica instrumentos y preguntas",
             paleta = PaletaVerde,
             onClick = { onIr(Ruta.Instrumentos.ruta) }
         )
         TarjetaAccion(
-            icono = Icons.Default.History,
-            titulo = "Historial",
-            descripcion = "Aplicaciones registradas y su estado",
+            icono = Icons.Default.BarChart,
+            titulo = "Resultados",
+            descripcion = "Analiza los resultados de los alumnos",
             paleta = PaletaNaranja,
-            onClick = { onIr(Ruta.Historial.ruta) }
+            onClick = { onIr(Ruta.Resultados.ruta) }
         )
         TarjetaAccion(
-            icono = Icons.Default.Person,
-            titulo = "Acceso estudiante",
-            descripcion = "Ingreso con código temporal",
-            paleta = PaletaMorada,
-            onClick = { onIr(Ruta.Estudiante.ruta) }
+            icono = Icons.Default.History,
+            titulo = "Historial",
+            descripcion = "Aplicaciones registradas, respuestas y anotaciones",
+            paleta = PaletaAzul,
+            onClick = { onIr(Ruta.Historial.ruta) }
         )
 
         Spacer(Modifier.height(8.dp))
 
+    }
+}
+
+@Composable
+private fun Dato(titulo: String, valor: String, modifier: Modifier = Modifier) {
+    ElevatedCard(modifier = modifier, shape = FormaTarjeta) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(valor, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(titulo, style = MaterialTheme.typography.labelMedium, color = TextoSecundario)
+        }
     }
 }
 

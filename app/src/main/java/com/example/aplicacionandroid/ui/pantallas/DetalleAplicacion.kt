@@ -103,7 +103,7 @@ fun DetalleAplicacion(id: Int, vm: ApplicationViewModel) {
         ElevatedCard(Modifier.fillMaxWidth(), shape = FormaTarjeta) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    "Estudiante ${app.estudiante.idEstudiante} · ${app.estudiante.curso}",
+                    "${app.etiquetaAlumno} · ID ${app.estudiante.idEstudiante} · ${app.estudiante.curso}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )

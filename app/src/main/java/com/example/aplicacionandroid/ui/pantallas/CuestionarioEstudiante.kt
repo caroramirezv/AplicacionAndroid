@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -26,7 +27,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,7 +53,17 @@ fun CuestionarioEstudiante(
     onFinalizado: () -> Unit,
     onSalir: () -> Unit
 ) {
-    BackHandler(enabled = true) { }
+    var confirmarSalida by remember { mutableStateOf(false) }
+    BackHandler(enabled = true) { confirmarSalida = true }
+    if (confirmarSalida) {
+        AlertDialog(
+            onDismissRequest = { confirmarSalida = false },
+            title = { Text("¿Salir del cuestionario?") },
+            text = { Text("Tus respuestas ya enviadas quedan guardadas. Podrás continuar con tu ID y el mismo código mientras siga vigente.") },
+            confirmButton = { TextButton(onClick = { confirmarSalida = false; onSalir() }) { Text("Salir") } },
+            dismissButton = { TextButton(onClick = { confirmarSalida = false }) { Text("Seguir") } }
+        )
+    }
 
     val instrumento = vm.instrumento
     if (instrumento == null || instrumento.preguntas.isEmpty()) {

@@ -50,7 +50,6 @@ import com.example.aplicacionandroid.ui.componentes.IconoCircular
 import com.example.aplicacionandroid.ui.componentes.formatearFecha
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
-// --- MODELOS DE DATOS ---
 
 data class RespuestaVisualizacion(
     val pregunta: String,
@@ -68,10 +67,8 @@ data class RegistroHistorial(
     val respuestas: List<RespuestaVisualizacion> = emptyList()
 )
 
-// --- PANTALLA PRINCIPAL HISTORIAL ---
-
 @Composable
-fun Historial(vm: ApplicationViewModel) {
+fun Historial(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
     val aplicaciones by vm.aplicaciones.collectAsState()
     val instrumentos by vm.instrumentos.collectAsState()
     var seleccionadoId by remember { mutableStateOf<String?>(null) }
@@ -136,11 +133,14 @@ fun Historial(vm: ApplicationViewModel) {
         }
     }
 
-    // --- MANEJO DEL DIÁLOGO PRINCIPAL ---
     registroSeleccionado?.let { registro ->
         DialogoAnotacion(
             registro = registro,
             onDismiss = { seleccionadoId = null },
+            onVerDetalle = {
+                seleccionadoId = null
+                onAbrirDetalle(registro.id.toInt())
+            },
             onGuardar = { comentarioActualizado ->
                 vm.guardarObservacion(registro.id.toInt(), comentarioActualizado) { guardado ->
                     if (guardado) {
@@ -157,7 +157,7 @@ private fun Aplicacion.aRegistro(instrumentos: List<Instrumento>): RegistroHisto
     val instrumento = instrumentos.firstOrNull { it.id == instrumentoId }
     return RegistroHistorial(
         id = id.toString(),
-        estudiante = "Estudiante ${estudiante.idEstudiante}",
+        estudiante = etiquetaAlumno,
         curso = estudiante.curso,
         fecha = formatearFecha(fechaCreacion),
         instrumento = instrumento?.nombre ?: instrumentoId,
@@ -173,8 +173,6 @@ private fun Aplicacion.aRegistro(instrumentos: List<Instrumento>): RegistroHisto
         }
     )
 }
-
-// --- COMPONENTES VISUALES ---
 
 @Composable
 private fun TarjetaHistorial(registro: RegistroHistorial, onClick: () -> Unit) {
@@ -244,6 +242,7 @@ private fun TarjetaHistorial(registro: RegistroHistorial, onClick: () -> Unit) {
 fun DialogoAnotacion(
     registro: RegistroHistorial,
     onDismiss: () -> Unit,
+    onVerDetalle: () -> Unit,
     onGuardar: (String) -> Unit
 ) {
     var textoComentario by remember { mutableStateOf(registro.comentario) }
@@ -292,6 +291,9 @@ fun DialogoAnotacion(
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Revisar respuestas del alumno")
+                }
+                TextButton(onClick = onVerDetalle, modifier = Modifier.fillMaxWidth()) {
+                    Text("Ver detalle completo")
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))

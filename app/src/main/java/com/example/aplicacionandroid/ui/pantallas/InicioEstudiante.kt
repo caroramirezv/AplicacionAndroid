@@ -27,7 +27,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.aplicacionandroid.ui.componentes.AvatarIniciales
 import com.example.aplicacionandroid.ui.componentes.IconoCircular
+import com.example.aplicacionandroid.ui.componentes.inicialesDe
 import com.example.aplicacionandroid.ui.theme.AzulTitulo
 import com.example.aplicacionandroid.ui.theme.FondoPantalla
 import com.example.aplicacionandroid.ui.theme.FormaControl
@@ -69,8 +71,20 @@ fun InicioEstudiante(
                     .height(52.dp)
             ) { Text("Volver", fontWeight = FontWeight.SemiBold) }
         } else {
-            IconoCircular(Icons.Default.Extension, 88.dp)
-            Spacer(Modifier.height(16.dp))
+            AvatarIniciales(inicialesDe(vm.nombreAlumno.ifBlank { vm.identificadorAlumno }), tamano = 88.dp)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                vm.nombreAlumno.ifBlank { "Estudiante ${vm.identificadorAlumno}" },
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                "ID ${vm.identificadorAlumno} · ${vm.cursoAlumno}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextoSecundario
+            )
+            Spacer(Modifier.height(20.dp))
+            Text("Tu evaluación", style = MaterialTheme.typography.labelLarge, color = TextoSecundario)
             Text(
                 instrumento.nombre,
                 style = MaterialTheme.typography.headlineSmall,
@@ -92,7 +106,8 @@ fun InicioEstudiante(
                         color = TextoSecundario
                     )
                     Text(
-                        "${instrumento.preguntas.size} preguntas · aprox. ${instrumento.minutosEstimados} minutos",
+                        "${instrumento.preguntas.size} preguntas · aprox. ${instrumento.minutosEstimados} minutos" +
+                            if (vm.respuestas.isNotEmpty()) "\nYa respondiste ${vm.respuestas.size}: retomarás donde quedaste." else "",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = AzulTitulo

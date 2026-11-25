@@ -10,14 +10,20 @@ data class Aplicacion(
     val fechaCreacion: Long,
     val fechaInicio: Long? = null,
     val fechaFin: Long? = null,
-    /** idPregunta -> índice de la alternativa elegida */
     val respuestas: Map<Int, Int> = emptyMap(),
     val puntaje: Int? = null,
     val observacion: String = "",
-    val creadaPor: String
+    val creadaPor: String,
+    val alumnoId: Int? = null,
+    val alumnoNombre: String = ""
 ) {
     val codigoActivo: Boolean
         get() = estado == EstadoAplicacion.PENDIENTE || estado == EstadoAplicacion.EN_DESARROLLO
+
+    val terminada: Boolean
+        get() = estado == EstadoAplicacion.FINALIZADA || estado == EstadoAplicacion.REVISADA
+    val etiquetaAlumno: String
+        get() = alumnoNombre.ifBlank { "Estudiante ${estudiante.idEstudiante}" }
 }
 
 data class RegistroActividad(

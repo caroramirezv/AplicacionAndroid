@@ -48,3 +48,15 @@ data class Instrumento(
         return max
     }
 }
+
+data class BorradorInstrumento(
+    val id: String?,
+    val nombre: String,
+    val tipo: TipoInstrumento,
+    val descripcion: String,
+    val rangoEdad: String,
+    val instrucciones: String,
+    val minutos: Int,
+    val estado: EstadoInstrumento,
+    val calculaPuntaje: Boolean
+)
