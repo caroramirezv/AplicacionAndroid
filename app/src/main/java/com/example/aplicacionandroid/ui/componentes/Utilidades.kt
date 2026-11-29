@@ -75,3 +75,6 @@ fun EtiquetaEstado(estado: EstadoAplicacion) {
         )
     }
 }
+
+val CursosDisponibles: List<String> =
+    (1..8).flatMap { listOf("$it.° Básico A", "$it.° Básico B") }

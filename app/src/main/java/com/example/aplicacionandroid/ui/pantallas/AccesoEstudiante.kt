@@ -58,12 +58,12 @@ fun AccesoEstudiante(
         Spacer(Modifier.height(16.dp))
 
         Text(
-            "Ingresa tu código",
+            "Ingresa con tu ID y tu código",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
         Text(
-            "Pídele el código al psicólogo que está contigo.",
+            "El código solo funciona con el ID del alumno al que fue asignado. Pídeselo al psicólogo que está contigo.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
@@ -76,6 +76,21 @@ fun AccesoEstudiante(
                 modifier = Modifier.padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                OutlinedTextField(
+                    value = vm.identificador,
+                    onValueChange = { nuevo ->
+                        vm.identificador = nuevo.uppercase().filter { it.isLetterOrDigit() || it == '-' }.take(20)
+                        vm.error = null
+                    },
+                    label = { Text("ID de estudiante (ej: EST-001)") },
+                    leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                    singleLine = true,
+                    enabled = !vm.cargando,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
+                    shape = FormaControl,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 OutlinedTextField(
                     value = vm.codigo,
                     onValueChange = { nuevo ->

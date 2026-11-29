@@ -17,6 +17,7 @@ class EstudianteViewModel : ViewModel() {
 
     private val repo = AplicacionRepository.instancia
 
+    var identificador by mutableStateOf("")
     var codigo by mutableStateOf("")
     var error by mutableStateOf<String?>(null)
 
@@ -30,17 +31,34 @@ class EstudianteViewModel : ViewModel() {
         private set
     val respuestas = mutableStateMapOf<Int, Int>()
 
+    // perfil del alumno que ingresó
+    var nombreAlumno by mutableStateOf("")
+        private set
+    var identificadorAlumno by mutableStateOf("")
+        private set
+    var cursoAlumno by mutableStateOf("")
+        private set
+
+    var terminado by mutableStateOf(false)
+        private set
+
     private var codigoActivo = ""
+
+    val autenticado: Boolean get() = instrumento != null && codigoActivo.isNotEmpty()
 
     fun ingresar(onOk: () -> Unit) {
         if (cargando) return
+        if (identificador.isBlank()) {
+            error = "Ingresa tu ID de estudiante"
+            return
+        }
         if (codigo.length < AplicacionRepository.LONGITUD_CODIGO) {
             error = "Ingresa el código de ${AplicacionRepository.LONGITUD_CODIGO} caracteres"
             return
         }
         viewModelScope.launch {
             cargando = true
-            val resultado = repo.validarCodigo(codigo)
+            val resultado = repo.validarCodigo(codigo, identificador)
             cargando = false
             resultado
                 .onSuccess { validacion ->
@@ -51,6 +69,7 @@ class EstudianteViewModel : ViewModel() {
                             onOk()
                         }
                         ResultadoCodigo.NoExiste -> error = "Código no válido"
+                        ResultadoCodigo.NoCoincide -> error = "Ese código no corresponde a este ID de estudiante"
                         ResultadoCodigo.Expirado -> error = "El código venció. Pide uno nuevo al psicólogo."
                         ResultadoCodigo.YaUsado -> error = "Este código ya fue utilizado."
                     }
@@ -64,6 +83,10 @@ class EstudianteViewModel : ViewModel() {
         instrumento = inst
         aplicacionId = validacion.aplicacion.id
         codigoActivo = codigo.trim().uppercase()
+        identificadorAlumno = validacion.aplicacion.estudiante.idEstudiante
+        cursoAlumno = validacion.aplicacion.estudiante.curso
+        nombreAlumno = validacion.aplicacion.alumnoNombre
+        terminado = false
         respuestas.clear()
         respuestas.putAll(validacion.aplicacion.respuestas)
         val primeraSinResponder = inst.preguntas.indexOfFirst { it.id !in respuestas }
@@ -71,14 +94,18 @@ class EstudianteViewModel : ViewModel() {
     }
 
     fun comenzar() {
-        if (codigoActivo.isEmpty()) return
-        viewModelScope.launch { repo.iniciar(codigoActivo) }
+        if (!autenticado) return
+        viewModelScope.launch { repo.iniciar(codigoActivo, identificadorAlumno) }
     }
 
     fun seleccionar(preguntaId: Int, alternativa: Int) {
-        if (codigoActivo.isEmpty()) return
+        if (!autenticado) return
         respuestas[preguntaId] = alternativa
-        viewModelScope.launch { repo.guardarRespuesta(codigoActivo, preguntaId, alternativa) }
+        viewModelScope.launch {
+            repo.guardarRespuesta(codigoActivo, identificadorAlumno, preguntaId, alternativa)
+                .onSuccess { error = null }
+                .onFailure { error = "No se pudo guardar tu respuesta. Revisa tu conexión; se reenviará al finalizar." }
+        }
     }
 
     fun siguiente() {
@@ -94,25 +121,33 @@ class EstudianteViewModel : ViewModel() {
         get() = instrumento?.preguntas?.all { it.id in respuestas } == true
 
     fun finalizar(onOk: () -> Unit) {
-        if (cargando || !completo || codigoActivo.isEmpty()) return
+        if (cargando || !completo || !autenticado) return
         viewModelScope.launch {
             cargando = true
             error = null
-            val resultado = repo.finalizar(codigoActivo, respuestas.toMap())
+            val resultado = repo.finalizar(codigoActivo, identificadorAlumno, respuestas.toMap())
             cargando = false
             resultado
-                .onSuccess { onOk() }
+                .onSuccess {
+                    terminado = true
+                    onOk()
+                }
                 .onFailure { error = mensajeDeError(it) }
         }
     }
 
     fun reiniciar() {
+        identificador = ""
         codigo = ""
         error = null
         cargando = false
         instrumento = null
         aplicacionId = null
         codigoActivo = ""
+        identificadorAlumno = ""
+        cursoAlumno = ""
+        nombreAlumno = ""
+        terminado = false
         indice = 0
         respuestas.clear()
     }

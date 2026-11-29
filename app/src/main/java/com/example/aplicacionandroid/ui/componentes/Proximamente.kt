@@ -17,4 +17,4 @@ fun Proximamente(titulo: String) {
             Text("Próximamente")
         }
     }
-}
+}

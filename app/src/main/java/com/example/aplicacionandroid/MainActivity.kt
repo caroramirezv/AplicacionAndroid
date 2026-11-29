@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
+import com.example.aplicacionandroid.data.remote.Sesion
 import com.example.aplicacionandroid.ui.componentes.AppScaffold
 import com.example.aplicacionandroid.ui.navegacion.AppNavHost
 import com.example.aplicacionandroid.ui.navegacion.Ruta
@@ -33,5 +34,10 @@ class MainActivity : ComponentActivity() {
                 ) { padding -> AppNavHost(nav, padding, vm, login, estudiante) }
             }
         }
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) Sesion.cerrar()
+        super.onDestroy()
     }
 }

@@ -16,7 +16,7 @@ class UsuarioRepository(private val api: SupabaseApi = SupabaseClient.api) {
         if (auth == null) {
             null
         } else {
-            Sesion.guardar(auth.accessToken, auth.refreshToken)
+            Sesion.guardar(auth.accessToken, auth.refreshToken, email)
             val perfil = try {
                 auth.user?.id?.let { api.perfil("eq.$it", "nombre").firstOrNull() }
             } catch (e: Exception) {
