@@ -55,4 +55,4 @@ fun AplicacionAndroidTheme(
         typography = Typography,
         content = content
     )
-}
+}

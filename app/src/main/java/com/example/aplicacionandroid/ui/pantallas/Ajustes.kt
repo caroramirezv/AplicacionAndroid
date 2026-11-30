@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,7 +36,9 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
 @Composable
 fun Ajustes(vm: ApplicationViewModel, onCerrarSesion: () -> Unit) {
-    val registro by vm.registro.collectAsState()
+    val registro = vm.registro
+
+    LaunchedEffect(Unit) { vm.recargarRegistro() }
 
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
