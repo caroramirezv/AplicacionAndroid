@@ -38,7 +38,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.aplicacionandroid.R
-import com.example.aplicacionandroid.data.repository.UsuarioRepository
 import com.example.aplicacionandroid.model.PIE
 import com.example.aplicacionandroid.ui.theme.FormaControl
 import com.example.aplicacionandroid.viewModel.LoginViewModel

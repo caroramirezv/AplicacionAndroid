@@ -17,12 +17,10 @@ data class ResumenResultados(
 data class EstadisticaPregunta(
     val pregunta: Pregunta,
     val respondieron: Int,
-    /** Cuántos alumnos eligieron cada alternativa (misma posición que las alternativas). */
     val conteos: List<Int>,
     val media: Double?,
     val porcentajeAciertos: Double?
 ) {
-    /** 0 a 100. En preguntas con respuesta correcta es el % de aciertos; en escalas, la media sobre el máximo. */
     val indicador: Double
         get() {
             porcentajeAciertos?.let { return it }
@@ -33,8 +31,6 @@ data class EstadisticaPregunta(
 }
 
 object Analisis {
-
-    /** Puntaje de la aplicación como porcentaje del máximo del instrumento (null si no calcula puntaje). */
     fun porcentaje(app: Aplicacion, instrumento: Instrumento?): Double? {
         val maximo = instrumento?.puntajeMaximo() ?: return null
         val puntaje = app.puntaje ?: return null
@@ -56,8 +52,6 @@ object Analisis {
             minimo = porcentajes.minOrNull()
         )
     }
-
-    /** Estadística por pregunta, usando solo las aplicaciones terminadas del instrumento. */
     fun estadisticasPreguntas(instrumento: Instrumento, apps: List<Aplicacion>): List<EstadisticaPregunta> {
         val terminadas = apps.filter { it.terminada && it.instrumentoId == instrumento.id }
         return instrumento.preguntas.map { p ->

@@ -5,14 +5,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.aplicacionandroid.data.repository.UsuarioRepository
-import com.example.aplicacionandroid.data.repository.mensajeDeError
+import com.example.aplicacionandroid.data.remote.Sesion
+import com.example.aplicacionandroid.data.remote.SupabaseClient
+import com.example.aplicacionandroid.data.remote.mensajeDeError
+import com.example.aplicacionandroid.data.remote.mensajeHttp
 import com.example.aplicacionandroid.model.PIE
 import kotlinx.coroutines.launch
 
 class LoginViewModel : ViewModel() {
 
-    private val repo = UsuarioRepository()
+    private val api = SupabaseClient.api
 
     var correo by mutableStateOf("")
     var contrasena by mutableStateOf("")
@@ -28,18 +30,37 @@ class LoginViewModel : ViewModel() {
         }
         viewModelScope.launch {
             cargando = true
-            val resultado = repo.iniciarSesion(correo, contrasena)
-            cargando = false
-            resultado
-                .onSuccess { psicologo ->
-                    if (psicologo != null) {
+            errorMessage = null
+            try {
+                val email = correo.trim().lowercase()
+
+                    val response = api.login("password", mapOf("email" to email, "password" to contrasena))
+                val auth = response.body()
+
+                if (response.isSuccessful && auth != null) {
+                    Sesion.guardar(auth.accessToken, email)
+
+                    val respuestaPerfil = api.perfil("eq.${auth.user?.id ?: ""}", "nombre")
+                    val perfil = respuestaPerfil.body()?.firstOrNull()
+
+                    if (respuestaPerfil.isSuccessful && perfil != null) {
                         limpiar()
-                        onSuccess(psicologo)
+                        onSuccess(PIE(nombre = perfil.nombre, correo = email))
                     } else {
-                        errorMessage = "Credenciales incorrectas"
+                        Sesion.cerrar()
+                        errorMessage = "Esta cuenta no tiene permisos de psicólogo."
                     }
+                } else if (response.code() == 400 || response.code() == 401 || response.code() == 422) {
+                    errorMessage = "Credenciales incorrectas"
+                } else {
+                    errorMessage = mensajeHttp(response)
                 }
-                .onFailure { errorMessage = mensajeDeError(it) }
+            } catch (e: Exception) {
+                Sesion.cerrar()
+                errorMessage = mensajeDeError(e)
+            } finally {
+                cargando = false
+            }
         }
     }
 

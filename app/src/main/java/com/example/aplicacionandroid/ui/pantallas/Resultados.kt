@@ -38,12 +38,14 @@ import com.example.aplicacionandroid.ui.theme.FormaTarjeta
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+/** Porcentaje bajo el cual se marca un puntaje como "bajo" (solo orientativo: los instrumentos son simulados). */
 private const val UMBRAL_BAJO = 40.0
 
+/** El psicólogo ve y analiza los resultados de los alumnos: resumen, preguntas y ranking. */
 @Composable
 fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
-    val aplicaciones by vm.aplicaciones.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
+    val aplicaciones = vm.aplicaciones
+    val instrumentos = vm.instrumentos
 
     LaunchedEffect(Unit) { vm.recargarAplicaciones() }
 
@@ -70,6 +72,7 @@ fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
     ) {
         TituloPantalla("Resultados")
 
+        // ------------------------ Filtros ------------------------
         Text("Instrumento", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = TextoSecundario)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = instrumentoSel == null, onClick = { instrumentoSel = null }, label = { Text("Todos") })
@@ -100,6 +103,7 @@ fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
             return@Column
         }
 
+        // ------------------------ Resumen ------------------------
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
             Cifra("Aplicaciones", resumen.total.toString(), Modifier.weight(1f))
             Cifra("Terminadas", resumen.terminadas.toString(), Modifier.weight(1f))
@@ -111,6 +115,7 @@ fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
             Cifra("Más bajo", resumen.minimo?.let { "${it.toInt()}%" } ?: "—", Modifier.weight(1f))
         }
 
+        // ------------------------ Estado de las aplicaciones ------------------------
         Panel("Estado de las aplicaciones") {
             val maximo = resumen.total.toFloat()
             BarraHorizontal("Pendientes", resumen.pendientes.toString(), resumen.pendientes / maximo, MaterialTheme.colorScheme.tertiary)
@@ -119,6 +124,7 @@ fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
             BarraHorizontal("Revisadas", resumen.revisadas.toString(), resumen.revisadas / maximo, Color(0xFF2E7D32))
         }
 
+        // ------------------------ Análisis por pregunta ------------------------
         if (instrumento != null) {
             val estadisticas = Analisis.estadisticasPreguntas(instrumento, filtradas)
             Panel("Análisis por pregunta") {
@@ -151,6 +157,7 @@ fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
             }
         }
 
+        // ------------------------ Resultados por alumno ------------------------
         val terminadas = filtradas.filter { it.terminada }
         Panel("Resultados por alumno") {
             if (terminadas.isEmpty()) {
@@ -209,6 +216,7 @@ private fun Panel(titulo: String, contenido: @Composable () -> Unit) {
     }
 }
 
+/** Barra horizontal con el valor al lado. [fraccion] va de 0 a 1. */
 @Composable
 private fun BarraHorizontal(etiqueta: String?, valor: String, fraccion: Float, color: Color) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

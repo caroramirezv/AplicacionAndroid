@@ -48,9 +48,9 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
 @Composable
 fun Inicio(vm: ApplicationViewModel, onIr: (String) -> Unit) {
-    val alumnos by vm.alumnos.collectAsState()
-    val aplicaciones by vm.aplicaciones.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
+    val alumnos = vm.alumnos
+    val aplicaciones = vm.aplicaciones
+    val instrumentos = vm.instrumentos
 
     Column(
         modifier = Modifier

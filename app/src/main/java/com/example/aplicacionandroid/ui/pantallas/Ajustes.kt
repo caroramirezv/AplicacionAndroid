@@ -36,7 +36,9 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
 @Composable
 fun Ajustes(vm: ApplicationViewModel, onCerrarSesion: () -> Unit) {
-    val registro by vm.registro.collectAsState()
+    val registro = vm.registro
+
+    LaunchedEffect(Unit) { vm.recargarRegistro() }
 
     LaunchedEffect(Unit) { vm.recargarRegistro() }
 

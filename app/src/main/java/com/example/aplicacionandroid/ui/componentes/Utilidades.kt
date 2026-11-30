@@ -76,5 +76,6 @@ fun EtiquetaEstado(estado: EstadoAplicacion) {
     }
 }
 
+/** Cursos disponibles al registrar alumnos: Enseñanza Básica, de 1.° a 8.° (secciones A y B). */
 val CursosDisponibles: List<String> =
     (1..8).flatMap { listOf("$it.° Básico A", "$it.° Básico B") }

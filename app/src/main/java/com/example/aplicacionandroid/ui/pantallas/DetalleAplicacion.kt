@@ -34,7 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.aplicacionandroid.data.repository.AplicacionRepository
+import com.example.aplicacionandroid.model.VIGENCIA_CODIGO_MS
 import com.example.aplicacionandroid.model.EstadoAplicacion
 import com.example.aplicacionandroid.model.Respuesta
 import com.example.aplicacionandroid.ui.componentes.EtiquetaEstado
@@ -52,8 +52,8 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 @Composable
 fun DetalleAplicacion(id: Int, vm: ApplicationViewModel) {
     val contexto = LocalContext.current
-    val lista by vm.aplicaciones.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
+    val lista = vm.aplicaciones
+    val instrumentos = vm.instrumentos
     val app = lista.firstOrNull { it.id == id }
     var observacion by remember(id) { mutableStateOf(vm.obtener(id)?.observacion ?: "") }
 
@@ -76,7 +76,7 @@ fun DetalleAplicacion(id: Int, vm: ApplicationViewModel) {
     val instrumento = instrumentos.firstOrNull { it.id == app.instrumentoId }
     val terminada = app.estado == EstadoAplicacion.FINALIZADA || app.estado == EstadoAplicacion.REVISADA
     val vencido = app.codigoActivo &&
-        System.currentTimeMillis() - app.codigoGeneradoEn > AplicacionRepository.VIGENCIA_CODIGO_MS
+        System.currentTimeMillis() - app.codigoGeneradoEn > VIGENCIA_CODIGO_MS
 
     Column(
         Modifier

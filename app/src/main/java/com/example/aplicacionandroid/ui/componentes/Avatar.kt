@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/** Círculo con las iniciales de la persona (se usa en los perfiles de alumno y psicólogo). */
 @Composable
 fun AvatarIniciales(iniciales: String, tamano: Dp = 56.dp, modifier: Modifier = Modifier) {
     Surface(

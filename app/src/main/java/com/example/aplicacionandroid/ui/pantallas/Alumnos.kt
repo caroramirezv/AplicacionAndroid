@@ -60,8 +60,6 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 @Composable
 fun Alumnos(vm: ApplicationViewModel, onAbrirPerfil: (Int) -> Unit) {
     val contexto = LocalContext.current
-    val alumnos by vm.alumnos.collectAsState()
-    val aplicaciones by vm.aplicaciones.collectAsState()
 
     var busqueda by rememberSaveable { mutableStateOf("") }
     var dialogo by remember { mutableStateOf(false) }

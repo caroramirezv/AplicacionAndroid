@@ -50,6 +50,7 @@ import com.example.aplicacionandroid.ui.componentes.IconoCircular
 import com.example.aplicacionandroid.ui.componentes.formatearFecha
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+// --- MODELOS DE DATOS ---
 
 data class RespuestaVisualizacion(
     val pregunta: String,
@@ -67,10 +68,12 @@ data class RegistroHistorial(
     val respuestas: List<RespuestaVisualizacion> = emptyList()
 )
 
+// --- PANTALLA PRINCIPAL HISTORIAL ---
+
 @Composable
 fun Historial(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
-    val aplicaciones by vm.aplicaciones.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
+    val aplicaciones = vm.aplicaciones
+    val instrumentos = vm.instrumentos
     var seleccionadoId by remember { mutableStateOf<String?>(null) }
     val contexto = LocalContext.current
 
@@ -133,6 +136,7 @@ fun Historial(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
         }
     }
 
+    // --- MANEJO DEL DIÁLOGO PRINCIPAL ---
     registroSeleccionado?.let { registro ->
         DialogoAnotacion(
             registro = registro,
@@ -173,6 +177,8 @@ private fun Aplicacion.aRegistro(instrumentos: List<Instrumento>): RegistroHisto
         }
     )
 }
+
+// --- COMPONENTES VISUALES ---
 
 @Composable
 private fun TarjetaHistorial(registro: RegistroHistorial, onClick: () -> Unit) {

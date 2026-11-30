@@ -4,9 +4,9 @@ import com.example.aplicacionandroid.model.Analisis
 import com.example.aplicacionandroid.model.Aplicacion
 import com.example.aplicacionandroid.model.EstadoAplicacion
 import com.example.aplicacionandroid.model.EstadoInstrumento
-import com.example.aplicacionandroid.model.Estudiante
 import com.example.aplicacionandroid.model.Instrumento
 import com.example.aplicacionandroid.model.Pregunta
+import com.example.aplicacionandroid.model.RespuestaServidor
 import com.example.aplicacionandroid.model.TipoInstrumento
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -21,11 +21,11 @@ class AnalisisTest {
         tipo = TipoInstrumento.CUESTIONARIO_EDUCATIVO,
         descripcion = "",
         rangoEdad = "",
-        instrucciones = "",
+        instruccionesServidor = "",
         minutosEstimados = 5,
         estado = EstadoInstrumento.DISPONIBLE,
         calculaPuntaje = true,
-        preguntas = listOf(
+        preguntasServidor = listOf(
             Pregunta(1, "P1", listOf("a", "b", "c"), correcta = 1),
             Pregunta(2, "P2", listOf("x", "y", "z"))
         )
@@ -33,15 +33,16 @@ class AnalisisTest {
 
     private fun app(id: Int, estado: EstadoAplicacion, puntaje: Int?, respuestas: Map<Int, Int>) = Aplicacion(
         id = id,
-        estudiante = Estudiante("EST-$id", "3.° Básico A"),
+        idEstudiante = "EST-$id",
+        curso = "3.° Básico A",
         instrumentoId = "i1",
         codigo = "ABC23$id",
-        codigoGeneradoEn = 0L,
+        codigoGeneradoEnIso = "2026-01-01T10:00:00+00:00",
         estado = estado,
-        fechaCreacion = 0L,
-        respuestas = respuestas,
+        fechaCreacionIso = "2026-01-01T10:00:00+00:00",
         puntaje = puntaje,
-        creadaPor = "Ana"
+        creadaPor = "Ana",
+        respuestasServidor = respuestas.map { RespuestaServidor(it.key, it.value) }
     )
 
     @Test

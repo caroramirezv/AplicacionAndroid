@@ -55,15 +55,16 @@ import com.example.aplicacionandroid.ui.theme.PaletaAzul
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+/** El psicólogo asigna un instrumento a un alumno registrado; el sistema genera el código de acceso. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NuevaAplicacion(vm: ApplicationViewModel, onRegistrarAlumno: () -> Unit) {
     var expandidoAlumno by remember { mutableStateOf(false) }
 
     val contexto = LocalContext.current
-    val aplicaciones by vm.aplicaciones.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
-    val alumnos by vm.alumnos.collectAsState()
+    val aplicaciones = vm.aplicaciones
+    val instrumentos = vm.instrumentos
+    val alumnos = vm.alumnos
 
     var alumnoId by rememberSaveable { mutableStateOf<Int?>(null) }
     var instrumentoId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -71,6 +72,7 @@ fun NuevaAplicacion(vm: ApplicationViewModel, onRegistrarAlumno: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     var enviando by remember { mutableStateOf(false) }
 
+    // Si se llegó desde el perfil de un alumno, queda elegido
     LaunchedEffect(vm.alumnoPreseleccionado) {
         vm.alumnoPreseleccionado?.let {
             alumnoId = it

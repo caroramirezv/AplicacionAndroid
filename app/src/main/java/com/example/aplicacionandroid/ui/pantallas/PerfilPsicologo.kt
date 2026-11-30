@@ -33,11 +33,12 @@ import com.example.aplicacionandroid.ui.theme.PaletaAzul
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+/** Perfil del psicólogo: sus datos de cuenta y un resumen de su trabajo. */
 @Composable
 fun PerfilPsicologo(vm: ApplicationViewModel, onCerrarSesion: () -> Unit) {
-    val aplicaciones by vm.aplicaciones.collectAsState()
-    val alumnos by vm.alumnos.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
+    val aplicaciones = vm.aplicaciones
+    val alumnos = vm.alumnos
+    val instrumentos = vm.instrumentos
 
     val mias = aplicaciones.filter { it.creadaPor == vm.usuario }
 

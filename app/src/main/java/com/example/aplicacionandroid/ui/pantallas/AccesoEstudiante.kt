@@ -34,7 +34,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.aplicacionandroid.data.repository.AplicacionRepository
+import com.example.aplicacionandroid.model.LONGITUD_CODIGO
 import com.example.aplicacionandroid.ui.componentes.IconoCircular
 import com.example.aplicacionandroid.ui.theme.FormaControl
 import com.example.aplicacionandroid.viewModel.EstudianteViewModel
@@ -96,7 +96,7 @@ fun AccesoEstudiante(
                     onValueChange = { nuevo ->
                         vm.codigo = nuevo.uppercase()
                             .filter { it.isLetterOrDigit() }
-                            .take(AplicacionRepository.LONGITUD_CODIGO)
+                            .take(LONGITUD_CODIGO)
                         vm.error = null
                     },
                     label = { Text("Código temporal") },

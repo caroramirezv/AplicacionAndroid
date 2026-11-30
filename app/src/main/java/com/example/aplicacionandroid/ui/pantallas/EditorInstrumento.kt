@@ -60,6 +60,10 @@ import com.example.aplicacionandroid.ui.theme.FormaTarjeta
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+/**
+ * Crear o modificar un material de evaluación (instrumento) y sus preguntas.
+ * [idInicial] = [Ruta.Editor.NUEVO] para crear uno nuevo.
+ */
 @Composable
 fun EditorInstrumento(
     vm: ApplicationViewModel,
@@ -68,7 +72,7 @@ fun EditorInstrumento(
     onVolver: () -> Unit
 ) {
     val contexto = LocalContext.current
-    val instrumentos by vm.instrumentos.collectAsState()
+    val instrumentos = vm.instrumentos
     val esNuevo = idInicial == Ruta.Editor.NUEVO
     val existente = instrumentos.firstOrNull { it.id == idInicial }
 
@@ -86,6 +90,7 @@ fun EditorInstrumento(
     var calculaPuntaje by rememberSaveable(idInicial) { mutableStateOf(existente?.calculaPuntaje ?: true) }
     var inicializado by rememberSaveable(idInicial) { mutableStateOf(esNuevo || existente != null) }
 
+    // Si el catálogo llega después de abrir la pantalla, se rellenan los campos una sola vez.
     LaunchedEffect(existente?.id) {
         if (!inicializado && existente != null) {
             nombre = existente.nombre
@@ -170,6 +175,7 @@ fun EditorInstrumento(
             color = AzulTitulo
         )
 
+        // ---------------- Datos generales ----------------
         ElevatedCard(Modifier.fillMaxWidth(), shape = FormaTarjeta) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Datos del instrumento", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -264,6 +270,7 @@ fun EditorInstrumento(
             }
         }
 
+        // ---------------- Preguntas ----------------
         if (existente != null) {
             ElevatedCard(Modifier.fillMaxWidth(), shape = FormaTarjeta) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -333,6 +340,7 @@ fun EditorInstrumento(
         }
     }
 
+    // ---------------- Diálogos ----------------
     if (dialogoPregunta && existente != null) {
         DialogoPregunta(
             inicial = preguntaEnEdicion,

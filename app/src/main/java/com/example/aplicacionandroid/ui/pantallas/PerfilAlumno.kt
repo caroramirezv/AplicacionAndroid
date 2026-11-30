@@ -43,6 +43,7 @@ import com.example.aplicacionandroid.ui.theme.PaletaAzul
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+/** Perfil de un alumno visto por el psicólogo: sus datos y todas sus evaluaciones. */
 @Composable
 fun PerfilAlumno(
     alumnoId: Int,
@@ -50,9 +51,9 @@ fun PerfilAlumno(
     onAsignar: () -> Unit,
     onAbrirDetalle: (Int) -> Unit
 ) {
-    val alumnos by vm.alumnos.collectAsState()
-    val aplicaciones by vm.aplicaciones.collectAsState()
-    val instrumentos by vm.instrumentos.collectAsState()
+    val alumnos = vm.alumnos
+    val aplicaciones = vm.aplicaciones
+    val instrumentos = vm.instrumentos
     var editando by remember { mutableStateOf(false) }
 
     LaunchedEffect(alumnoId) { vm.recargarAplicaciones() }

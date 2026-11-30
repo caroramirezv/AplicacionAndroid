@@ -415,6 +415,11 @@ begin
     'instrumento', jsonb_build_object(
       'id', v_inst.id,
       'nombre', v_inst.nombre,
+      'tipo', v_inst.tipo,
+      'descripcion', v_inst.descripcion,
+      'rango_edad', v_inst.rango_edad,
+      'estado', v_inst.estado,
+      'calcula_puntaje', v_inst.calcula_puntaje,
       'instrucciones', v_inst.instrucciones,
       'minutos_estimados', v_inst.minutos_estimados,
       'preguntas', coalesce(

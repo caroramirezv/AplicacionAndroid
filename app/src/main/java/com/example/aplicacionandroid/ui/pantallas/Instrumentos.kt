@@ -50,9 +50,10 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
 private val iconosInstrumento = listOf(Icons.Default.Extension, Icons.Default.Visibility, Icons.Default.School)
 
+/** Catálogo de materiales. Tocar un instrumento (o el botón +) abre el editor. */
 @Composable
 fun Instrumentos(vm: ApplicationViewModel, onEditar: (String) -> Unit) {
-    val instrumentos by vm.instrumentos.collectAsState()
+    val instrumentos = vm.instrumentos
 
     Box(
         Modifier
@@ -94,6 +95,7 @@ fun Instrumentos(vm: ApplicationViewModel, onEditar: (String) -> Unit) {
                     onClick = { onEditar(inst.id) }
                 )
             }
+            // espacio para que el botón flotante no tape la última tarjeta
             Spacer(Modifier.height(72.dp))
         }
 
