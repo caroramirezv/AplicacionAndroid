@@ -40,6 +40,8 @@ fun Ajustes(vm: ApplicationViewModel, onCerrarSesion: () -> Unit) {
 
     LaunchedEffect(Unit) { vm.recargarRegistro() }
 
+    LaunchedEffect(Unit) { vm.recargarRegistro() }
+
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
