@@ -31,6 +31,7 @@ data class EstadisticaPregunta(
 }
 
 object Analisis {
+
     fun porcentaje(app: Aplicacion, instrumento: Instrumento?): Double? {
         val maximo = instrumento?.puntajeMaximo() ?: return null
         val puntaje = app.puntaje ?: return null
@@ -52,6 +53,7 @@ object Analisis {
             minimo = porcentajes.minOrNull()
         )
     }
+
     fun estadisticasPreguntas(instrumento: Instrumento, apps: List<Aplicacion>): List<EstadisticaPregunta> {
         val terminadas = apps.filter { it.terminada && it.instrumentoId == instrumento.id }
         return instrumento.preguntas.map { p ->

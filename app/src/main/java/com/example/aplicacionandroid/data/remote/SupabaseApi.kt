@@ -77,7 +77,6 @@ interface SupabaseApi {
     @POST("rest/v1/rpc/eliminar_pregunta")
     suspend fun eliminarPregunta(@Body body: Cuerpo): Response<Unit>
 
-    // ---------- Flujo del alumno (con código + ID, sin cuenta) ----------
     @POST("rest/v1/rpc/estudiante_validar_codigo")
     suspend fun validarCodigo(@Body body: Cuerpo): Response<ValidacionCodigo>
 

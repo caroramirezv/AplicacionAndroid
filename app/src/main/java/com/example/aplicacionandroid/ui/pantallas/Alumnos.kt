@@ -57,9 +57,12 @@ import com.example.aplicacionandroid.ui.theme.FormaTarjeta
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
+/** Perfiles de alumnos: el psicólogo los registra, modifica y elimina. */
 @Composable
 fun Alumnos(vm: ApplicationViewModel, onAbrirPerfil: (Int) -> Unit) {
     val contexto = LocalContext.current
+    val alumnos = vm.alumnos
+    val aplicaciones = vm.aplicaciones
 
     var busqueda by rememberSaveable { mutableStateOf("") }
     var dialogo by remember { mutableStateOf(false) }
@@ -179,6 +182,8 @@ fun Alumnos(vm: ApplicationViewModel, onAbrirPerfil: (Int) -> Unit) {
         )
     }
 }
+
+/** Formulario para crear ([inicial] nulo) o modificar el perfil de un alumno. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DialogoAlumno(vm: ApplicationViewModel, inicial: Alumno?, onCerrar: () -> Unit) {

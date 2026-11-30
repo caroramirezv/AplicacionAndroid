@@ -39,7 +39,6 @@ class EstudianteViewModel : ViewModel() {
         private set
     var cursoAlumno by mutableStateOf("")
         private set
-
     var terminado by mutableStateOf(false)
         private set
 
@@ -155,7 +154,7 @@ class EstudianteViewModel : ViewModel() {
             cargando = true
             error = null
             try {
-                 val todas = respuestas.toMap().mapKeys { it.key.toString() }
+                val todas = respuestas.toMap().mapKeys { it.key.toString() }
                 val response = api.finalizar(cuerpoAcceso() + mapOf("p_respuestas" to todas))
                 if (response.isSuccessful) {
                     terminado = true
@@ -170,6 +169,7 @@ class EstudianteViewModel : ViewModel() {
             }
         }
     }
+
     fun reiniciar() {
         identificador = ""
         codigo = ""

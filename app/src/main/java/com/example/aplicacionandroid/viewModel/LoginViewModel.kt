@@ -13,7 +13,6 @@ import com.example.aplicacionandroid.model.PIE
 import kotlinx.coroutines.launch
 
 class LoginViewModel : ViewModel() {
-
     private val api = SupabaseClient.api
 
     var correo by mutableStateOf("")
@@ -33,13 +32,11 @@ class LoginViewModel : ViewModel() {
             errorMessage = null
             try {
                 val email = correo.trim().lowercase()
-
-                    val response = api.login("password", mapOf("email" to email, "password" to contrasena))
+                val response = api.login("password", mapOf("email" to email, "password" to contrasena))
                 val auth = response.body()
 
                 if (response.isSuccessful && auth != null) {
                     Sesion.guardar(auth.accessToken, email)
-
                     val respuestaPerfil = api.perfil("eq.${auth.user?.id ?: ""}", "nombre")
                     val perfil = respuestaPerfil.body()?.firstOrNull()
 

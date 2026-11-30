@@ -49,10 +49,8 @@ fun AppScaffold(
     val actual = navController.currentBackStackEntryAsState().value?.destination?.route
     val esPestana = Ruta.barra.any { it.ruta == actual }
     val esSecundariaPsicologo = actual in Ruta.rutasSecundarias
-    // Solo el acceso del alumno tiene flecha de volver (el cuestionario y el perfil no, para no salirse a medias)
     val enAccesoEstudiante = actual == Ruta.Estudiante.ruta
     val enPerfilEstudiante = actual == Ruta.EstInstrucciones.ruta
-    // La barra inferior solo existe en el perfil psicólogo
     val mostrarBarra = esPestana || esSecundariaPsicologo
     val pestanaPadre = Ruta.pestanaPadre(actual)
 
@@ -94,7 +92,6 @@ fun AppScaffold(
                             onClick = {
                                 if (actual == item.ruta) return@NavigationBarItem
                                 if (item == Ruta.Inicio) {
-                                    // Volver al inicio: sacar de la pila todo lo que esté encima
                                     val volvio = navController.popBackStack(Ruta.Inicio.ruta, inclusive = false)
                                     if (!volvio) {
                                         navController.navigate(Ruta.Inicio.ruta) { launchSingleTop = true }

@@ -10,7 +10,6 @@ data class RespuestaServidor(
 )
 
 data class AlumnoRef(val nombre: String?)
-
 data class Aplicacion(
     val id: Int,
     @SerializedName("id_estudiante") val idEstudiante: String,
@@ -38,8 +37,6 @@ data class Aplicacion(
 
     val observacion: String get() = observacionServidor.orEmpty()
     val alumnoNombre: String get() = alumno?.nombre.orEmpty()
-
-    /** idPregunta -> índice de la alternativa elegida */
     val respuestas: Map<Int, Int>
         get() = respuestasServidor.orEmpty().associate { it.preguntaNumero to it.alternativa }
 
@@ -48,6 +45,7 @@ data class Aplicacion(
 
     val terminada: Boolean
         get() = estado == EstadoAplicacion.FINALIZADA || estado == EstadoAplicacion.REVISADA
+
     val etiquetaAlumno: String
         get() = alumnoNombre.ifBlank { "Estudiante $idEstudiante" }
 }

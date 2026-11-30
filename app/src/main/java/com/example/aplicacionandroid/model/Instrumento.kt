@@ -12,6 +12,7 @@ enum class TipoInstrumento(val etiqueta: String) {
     CUESTIONARIO_EDUCATIVO("Cuestionario educativo"),
     PRUEBA_PSICOMETRICA("Prueba psicométrica (simulada)")
 }
+
 data class Instrumento(
     val id: String,
     val nombre: String,
@@ -52,6 +53,7 @@ data class Instrumento(
         return max
     }
 }
+
 data class BorradorInstrumento(
     val id: String?,
     val nombre: String,

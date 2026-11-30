@@ -7,11 +7,8 @@ data class AuthResponse(
     @SerializedName("access_token") val accessToken: String,
     val user: AuthUsuario?
 )
-
 data class AuthUsuario(val id: String)
-
 data class Perfil(val nombre: String)
-
 data class DatosAlumnoCodigo(
     val id: Int,
     @SerializedName("id_estudiante") val idEstudiante: String,
@@ -19,7 +16,6 @@ data class DatosAlumnoCodigo(
     val curso: String,
     val estado: String
 )
-
 data class ValidacionCodigo(
     val resultado: String,
     val aplicacion: DatosAlumnoCodigo?,

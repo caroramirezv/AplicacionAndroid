@@ -65,9 +65,6 @@ fun AppNavHost(
         volverAlLogin()
     }
 
-    // --- Guarda de sesión -------------------------------------------------------------------
-    // Cualquier pantalla del psicólogo exige sesión activa. Si la sesión se pierde (token vencido
-    // que no se pudo renovar, proceso reiniciado por el sistema, etc.) se vuelve al login.
     val sesionActiva by Sesion.activa.collectAsState()
     val rutaActual = navController.currentBackStackEntryAsState().value?.destination?.route
     LaunchedEffect(sesionActiva, rutaActual) {
@@ -103,7 +100,6 @@ fun AppNavHost(
             )
         }
 
-        // ----------------------------- PERFIL PSICÓLOGO -----------------------------
         composable(Ruta.Inicio.ruta) {
             SoloPsicologo {
                 // Atrás en el inicio NO deja la sesión abierta: se pide confirmar y se cierra.
@@ -185,7 +181,6 @@ fun AppNavHost(
             SoloPsicologo { Ajustes(vm, onCerrarSesion = { cerrarSesionPsicologo() }) }
         }
 
-        // ------------------------------ PERFIL ALUMNO -------------------------------
         composable(Ruta.Estudiante.ruta) {
             AccesoEstudiante(
                 vm = estudiante,
@@ -237,7 +232,6 @@ fun AppNavHost(
             }
         }
         composable(Ruta.EstFin.ruta) {
-            // La pantalla final solo existe si el servidor confirmó el envío
             if (estudiante.terminado) {
                 FinEstudiante(onSalir = {
                     estudiante.reiniciar()
