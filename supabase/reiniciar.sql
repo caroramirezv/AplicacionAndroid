@@ -1,0 +1,20 @@
+drop table if exists public.registro_actividad cascade;
+drop table if exists public.respuestas cascade;
+drop table if exists public.aplicaciones cascade;
+drop table if exists public.preguntas cascade;
+drop table if exists public.instrumentos cascade;
+drop table if exists public.perfiles cascade;
+
+drop function if exists public.es_psicologo();
+drop function if exists public.nombre_psicologo();
+drop function if exists public.generar_codigo();
+drop function if exists public.registrar(text, text);
+drop function if exists public.crear_aplicacion(text, text, text);
+drop function if exists public.regenerar_codigo(bigint);
+drop function if exists public.guardar_observacion(bigint, text);
+drop function if exists public.marcar_revisada(bigint);
+drop function if exists public.registrar_actividad(text);
+drop function if exists public.estudiante_validar_codigo(text);
+drop function if exists public.estudiante_iniciar(text);
+drop function if exists public.estudiante_guardar_respuesta(text, int, int);
+drop function if exists public.estudiante_finalizar(text, jsonb);
