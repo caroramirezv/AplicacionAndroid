@@ -37,7 +37,6 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        // Si el usuario salió de la app (no fue una rotación), la sesión no debe quedar abierta en memoria.
         if (isFinishing) Sesion.cerrar()
         super.onDestroy()
     }

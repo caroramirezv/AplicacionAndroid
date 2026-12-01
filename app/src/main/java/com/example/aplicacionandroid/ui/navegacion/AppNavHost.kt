@@ -8,6 +8,8 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -56,6 +59,7 @@ fun AppNavHost(
     fun volverAlLogin() {
         navController.navigate(Ruta.Login.ruta) {
             popUpTo(navController.graph.id) { inclusive = true }
+            launchSingleTop = true
         }
     }
 
@@ -63,6 +67,20 @@ fun AppNavHost(
         vm.cerrarSesion()
         login.limpiar()
         volverAlLogin()
+    }
+
+    fun navegarDesdeInicio(destino: String) {
+        val esPestanaPrincipal = Ruta.barra.any { it.ruta == destino }
+        navController.navigate(destino) {
+            if (esPestanaPrincipal) {
+                popUpTo(Ruta.Inicio.ruta) {
+                    inclusive = false
+                    saveState = true
+                }
+                restoreState = true
+            }
+            launchSingleTop = true
+        }
     }
 
     val sesionActiva by Sesion.activa.collectAsState()
@@ -82,10 +100,10 @@ fun AppNavHost(
         navController = navController,
         startDestination = Ruta.Login.ruta,
         modifier = Modifier.padding(padding),
-        enterTransition = { slideInHorizontally { it / 4 } + fadeIn() },
-        exitTransition = { slideOutHorizontally { -it / 4 } + fadeOut() },
-        popEnterTransition = { slideInHorizontally { -it / 4 } + fadeIn() },
-        popExitTransition = { slideOutHorizontally { it / 4 } + fadeOut() }
+        enterTransition = { slideInHorizontally { it / 5 } + fadeIn() },
+        exitTransition = { slideOutHorizontally { -it / 5 } + fadeOut() },
+        popEnterTransition = { slideInHorizontally { -it / 5 } + fadeIn() },
+        popExitTransition = { slideOutHorizontally { it / 5 } + fadeOut() }
     ) {
         composable(Ruta.Login.ruta) {
             LoginScreen(
@@ -94,22 +112,27 @@ fun AppNavHost(
                     vm.iniciarSesion(psicologo)
                     navController.navigate(Ruta.Inicio.ruta) {
                         popUpTo(Ruta.Login.ruta) { inclusive = true }
+                        launchSingleTop = true
                     }
                 },
-                onAccesoEstudiante = { navController.navigate(Ruta.Estudiante.ruta) }
+                onAccesoEstudiante = {
+                    estudiante.reiniciar()
+                    navController.navigate(Ruta.Estudiante.ruta) { launchSingleTop = true }
+                }
             )
         }
 
         composable(Ruta.Inicio.ruta) {
             SoloPsicologo {
-                // Atrás en el inicio NO deja la sesión abierta: se pide confirmar y se cierra.
                 BackHandler { confirmarSalida = true }
-                Inicio(vm = vm, onIr = { destino -> navController.navigate(destino) { launchSingleTop = true } })
+                Inicio(vm = vm, onIr = ::navegarDesdeInicio)
             }
         }
         composable(Ruta.Instrumentos.ruta) {
             SoloPsicologo {
-                Instrumentos(vm, onEditar = { id -> navController.navigate(Ruta.Editor.conId(id)) })
+                Instrumentos(vm, onEditar = { id ->
+                    navController.navigate(Ruta.Editor.conId(id)) { launchSingleTop = true }
+                })
             }
         }
         composable(
@@ -122,7 +145,6 @@ fun AppNavHost(
                     vm = vm,
                     idInicial = id,
                     onCreado = { nuevoId ->
-                        // reemplaza la pantalla "nuevo" por la del instrumento ya creado
                         navController.navigate(Ruta.Editor.conId(nuevoId)) {
                             popUpTo(Ruta.Editor.ruta) { inclusive = true }
                         }
@@ -133,22 +155,30 @@ fun AppNavHost(
         }
         composable(Ruta.Nueva.ruta) {
             SoloPsicologo {
-                NuevaAplicacion(vm, onRegistrarAlumno = { navController.navigate(Ruta.Alumnos.ruta) })
+                NuevaAplicacion(vm, onRegistrarAlumno = {
+                    navController.navigate(Ruta.Alumnos.ruta) { launchSingleTop = true }
+                })
             }
         }
         composable(Ruta.Resultados.ruta) {
             SoloPsicologo {
-                Resultados(vm, onAbrirDetalle = { navController.navigate(Ruta.Detalle.conId(it)) })
+                Resultados(vm, onAbrirDetalle = {
+                    navController.navigate(Ruta.Detalle.conId(it)) { launchSingleTop = true }
+                })
             }
         }
         composable(Ruta.Historial.ruta) {
             SoloPsicologo {
-                Historial(vm, onAbrirDetalle = { navController.navigate(Ruta.Detalle.conId(it)) })
+                Historial(vm, onAbrirDetalle = {
+                    navController.navigate(Ruta.Detalle.conId(it)) { launchSingleTop = true }
+                })
             }
         }
         composable(Ruta.Alumnos.ruta) {
             SoloPsicologo {
-                Alumnos(vm, onAbrirPerfil = { navController.navigate(Ruta.PerfilAlumno.conId(it)) })
+                Alumnos(vm, onAbrirPerfil = {
+                    navController.navigate(Ruta.PerfilAlumno.conId(it)) { launchSingleTop = true }
+                })
             }
         }
         composable(
@@ -160,7 +190,9 @@ fun AppNavHost(
                     alumnoId = entrada.arguments?.getInt("id") ?: -1,
                     vm = vm,
                     onAsignar = { navController.navigate(Ruta.Nueva.ruta) { launchSingleTop = true } },
-                    onAbrirDetalle = { navController.navigate(Ruta.Detalle.conId(it)) }
+                    onAbrirDetalle = {
+                        navController.navigate(Ruta.Detalle.conId(it)) { launchSingleTop = true }
+                    }
                 )
             }
         }
@@ -196,13 +228,12 @@ fun AppNavHost(
             )
         }
         composable(Ruta.EstInstrucciones.ruta) {
-            // Solo se entra con código validado
             if (estudiante.autenticado) {
                 InicioEstudiante(
                     vm = estudiante,
                     onComenzar = {
                         estudiante.comenzar()
-                        navController.navigate(Ruta.EstCuestionario.ruta)
+                        navController.navigate(Ruta.EstCuestionario.ruta) { launchSingleTop = true }
                     },
                     onSalir = {
                         estudiante.reiniciar()
@@ -246,16 +277,19 @@ fun AppNavHost(
     if (confirmarSalida) {
         AlertDialog(
             onDismissRequest = { confirmarSalida = false },
-            title = { Text("¿Cerrar sesión?") },
-            text = { Text("Al salir del panel se cerrará tu sesión de psicólogo.") },
+            title = { Text("¿Cerrar sesión?", fontWeight = FontWeight.Bold) },
+            text = { Text("Si sales ahora tendrás que volver a ingresar tu correo y contraseña.") },
             confirmButton = {
-                TextButton(onClick = {
-                    confirmarSalida = false
-                    cerrarSesionPsicologo()
-                }) { Text("Cerrar sesión") }
+                TextButton(
+                    onClick = {
+                        confirmarSalida = false
+                        cerrarSesionPsicologo()
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
+                ) { Text("Cerrar sesión", fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmarSalida = false }) { Text("Cancelar") }
+                TextButton(onClick = { confirmarSalida = false }) { Text("Quedarme") }
             }
         )
     }
