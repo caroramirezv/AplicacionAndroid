@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import com.example.aplicacionandroid.model.EstadoInstrumento
 import com.example.aplicacionandroid.model.Instrumento
 import com.example.aplicacionandroid.ui.componentes.IconoCircular
-import com.example.aplicacionandroid.ui.componentes.TituloPantalla
 import com.example.aplicacionandroid.ui.navegacion.Ruta
 import com.example.aplicacionandroid.ui.theme.FondoPantalla
 import com.example.aplicacionandroid.ui.theme.FormaTarjeta
@@ -50,7 +49,6 @@ import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
 private val iconosInstrumento = listOf(Icons.Default.Extension, Icons.Default.Visibility, Icons.Default.School)
 
-/** Catálogo de materiales. Tocar un instrumento (o el botón +) abre el editor. */
 @Composable
 fun Instrumentos(vm: ApplicationViewModel, onEditar: (String) -> Unit) {
     val instrumentos = vm.instrumentos
@@ -67,7 +65,6 @@ fun Instrumentos(vm: ApplicationViewModel, onEditar: (String) -> Unit) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            TituloPantalla("Materiales")
             Text(
                 "Crea y modifica los instrumentos que se aplican a los alumnos. Toca uno para editarlo.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -95,8 +92,7 @@ fun Instrumentos(vm: ApplicationViewModel, onEditar: (String) -> Unit) {
                     onClick = { onEditar(inst.id) }
                 )
             }
-            // espacio para que el botón flotante no tape la última tarjeta
-            Spacer(Modifier.height(72.dp))
+             Spacer(Modifier.height(72.dp))
         }
 
         ExtendedFloatingActionButton(

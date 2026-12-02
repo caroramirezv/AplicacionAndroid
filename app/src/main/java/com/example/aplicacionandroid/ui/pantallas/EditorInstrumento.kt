@@ -60,10 +60,7 @@ import com.example.aplicacionandroid.ui.theme.FormaTarjeta
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
-/**
- * Crear o modificar un material de evaluación (instrumento) y sus preguntas.
- * [idInicial] = [Ruta.Editor.NUEVO] para crear uno nuevo.
- */
+
 @Composable
 fun EditorInstrumento(
     vm: ApplicationViewModel,
@@ -90,7 +87,6 @@ fun EditorInstrumento(
     var calculaPuntaje by rememberSaveable(idInicial) { mutableStateOf(existente?.calculaPuntaje ?: true) }
     var inicializado by rememberSaveable(idInicial) { mutableStateOf(esNuevo || existente != null) }
 
-    // Si el catálogo llega después de abrir la pantalla, se rellenan los campos una sola vez.
     LaunchedEffect(existente?.id) {
         if (!inicializado && existente != null) {
             nombre = existente.nombre

@@ -50,8 +50,6 @@ import com.example.aplicacionandroid.ui.componentes.IconoCircular
 import com.example.aplicacionandroid.ui.componentes.formatearFecha
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
-// --- MODELOS DE DATOS ---
-
 data class RespuestaVisualizacion(
     val pregunta: String,
     val respuesta: String
@@ -68,7 +66,6 @@ data class RegistroHistorial(
     val respuestas: List<RespuestaVisualizacion> = emptyList()
 )
 
-// --- PANTALLA PRINCIPAL HISTORIAL ---
 
 @Composable
 fun Historial(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {

@@ -62,7 +62,7 @@ fun AppScaffold(
     val esSecundariaPsicologo = actual in Ruta.rutasSecundarias
     val enAccesoEstudiante = actual == Ruta.Estudiante.ruta
     val enPerfilEstudiante = actual == Ruta.EstInstrucciones.ruta
-    val mostrarTopBar = esPestana || esSecundariaPsicologo || enAccesoEstudiante || enPerfilEstudiante
+    val mostrarTopBar = esPestana || esSecundariaPsicologo || enPerfilEstudiante
     val mostrarBottomBar = esPestana || esSecundariaPsicologo
     val pestanaPadre = Ruta.pestanaPadre(actual)
 
@@ -87,7 +87,7 @@ fun AppScaffold(
                         )
                     },
                     navigationIcon = {
-                        if (esSecundariaPsicologo || enAccesoEstudiante) {
+                        if (esSecundariaPsicologo) {
                             IconButton(onClick = onAtras) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,

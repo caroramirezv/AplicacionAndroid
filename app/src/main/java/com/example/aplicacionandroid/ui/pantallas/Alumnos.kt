@@ -57,7 +57,6 @@ import com.example.aplicacionandroid.ui.theme.FormaTarjeta
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
-/** Perfiles de alumnos: el psicólogo los registra, modifica y elimina. */
 @Composable
 fun Alumnos(vm: ApplicationViewModel, onAbrirPerfil: (Int) -> Unit) {
     val contexto = LocalContext.current

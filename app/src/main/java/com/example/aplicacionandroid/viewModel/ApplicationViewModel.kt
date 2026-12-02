@@ -192,7 +192,7 @@ class ApplicationViewModel : ViewModel() {
                     put("p_minutos", b.minutos)
                     put("p_estado", b.estado.name)
                     put("p_calcula_puntaje", b.calculaPuntaje)
-                    if (b.id != null) put("p_id", b.id)   // sin p_id = instrumento nuevo
+                    if (b.id != null) put("p_id", b.id)
                 }
                 val response = api.guardarInstrumento(cuerpo)
                 val guardado = response.body()?.firstOrNull()

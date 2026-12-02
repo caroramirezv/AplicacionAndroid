@@ -60,7 +60,6 @@ fun Inicio(vm: ApplicationViewModel, onIr: (String) -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        TituloPantalla("Panel de psicólogo PIE")
 
         Text(
             text = "Hola, ${vm.usuario}",

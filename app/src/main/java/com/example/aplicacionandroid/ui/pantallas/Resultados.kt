@@ -38,10 +38,8 @@ import com.example.aplicacionandroid.ui.theme.FormaTarjeta
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
-/** Porcentaje bajo el cual se marca un puntaje como "bajo" (solo orientativo: los instrumentos son simulados). */
 private const val UMBRAL_BAJO = 40.0
 
-/** El psicólogo ve y analiza los resultados de los alumnos: resumen, preguntas y ranking. */
 @Composable
 fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
     val aplicaciones = vm.aplicaciones
@@ -70,9 +68,7 @@ fun Resultados(vm: ApplicationViewModel, onAbrirDetalle: (Int) -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        TituloPantalla("Resultados")
 
-        // ------------------------ Filtros ------------------------
         Text("Instrumento", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = TextoSecundario)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = instrumentoSel == null, onClick = { instrumentoSel = null }, label = { Text("Todos") })
@@ -216,7 +212,6 @@ private fun Panel(titulo: String, contenido: @Composable () -> Unit) {
     }
 }
 
-/** Barra horizontal con el valor al lado. [fraccion] va de 0 a 1. */
 @Composable
 private fun BarraHorizontal(etiqueta: String?, valor: String, fraccion: Float, color: Color) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

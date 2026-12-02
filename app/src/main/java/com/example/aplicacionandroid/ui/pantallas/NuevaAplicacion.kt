@@ -107,7 +107,6 @@ fun NuevaAplicacion(vm: ApplicationViewModel, onRegistrarAlumno: () -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        TituloPantalla(if (creada != null) "¡Evaluación lista!" else "Nueva aplicación")
 
         if (creada != null) {
             val nombreInstrumento = instrumentos.firstOrNull { it.id == creada.instrumentoId }?.nombre ?: creada.instrumentoId

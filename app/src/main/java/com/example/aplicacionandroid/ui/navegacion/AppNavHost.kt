@@ -117,7 +117,10 @@ fun AppNavHost(
                 },
                 onAccesoEstudiante = {
                     estudiante.reiniciar()
-                    navController.navigate(Ruta.Estudiante.ruta) { launchSingleTop = true }
+                    navController.navigate(Ruta.Estudiante.ruta) {
+                        popUpTo(Ruta.Login.ruta) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 }
             )
         }
