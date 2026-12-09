@@ -59,7 +59,7 @@ fun CuestionarioEstudiante(
         AlertDialog(
             onDismissRequest = { confirmarSalida = false },
             title = { Text("¿Salir del cuestionario?") },
-            text = { Text("Tus respuestas ya enviadas quedan guardadas. Podrás continuar con tu ID y el mismo código mientras siga vigente.") },
+            text = { Text("Tus respuestas ya enviadas quedan guardadas. Podrás continuar con el mismo código mientras siga vigente.") },
             confirmButton = { TextButton(onClick = { confirmarSalida = false; onSalir() }) { Text("Salir") } },
             dismissButton = { TextButton(onClick = { confirmarSalida = false }) { Text("Seguir") } }
         )

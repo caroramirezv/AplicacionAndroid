@@ -43,7 +43,6 @@ import com.example.aplicacionandroid.ui.theme.PaletaAzul
 import com.example.aplicacionandroid.ui.theme.TextoSecundario
 import com.example.aplicacionandroid.viewModel.ApplicationViewModel
 
-/** Perfil de un alumno visto por el psicólogo: sus datos y todas sus evaluaciones. */
 @Composable
 fun PerfilAlumno(
     alumnoId: Int,

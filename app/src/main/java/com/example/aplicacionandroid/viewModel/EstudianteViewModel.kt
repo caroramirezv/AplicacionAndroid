@@ -19,7 +19,6 @@ class EstudianteViewModel : ViewModel() {
 
     private val api = SupabaseClient.api
 
-    var identificador by mutableStateOf("")
     var codigo by mutableStateOf("")
     var error by mutableStateOf<String?>(null)
 
@@ -48,11 +47,7 @@ class EstudianteViewModel : ViewModel() {
 
     fun ingresar(onOk: () -> Unit) {
         if (cargando) return
-        if (identificador.isBlank()) {
-            error = "Ingresa tu ID de estudiante"
-            return
-        }
-        if (codigo.length < LONGITUD_CODIGO) {
+        if (codigo.length != LONGITUD_CODIGO) {
             error = "Ingresa el código de $LONGITUD_CODIGO caracteres"
             return
         }
@@ -61,7 +56,7 @@ class EstudianteViewModel : ViewModel() {
             error = null
             try {
                 val response = api.validarCodigo(
-                    mapOf("p_codigo" to codigo.trim(), "p_identificador" to identificador.trim())
+                    mapOf("p_codigo" to codigo.trim().uppercase())
                 )
                 val validacion = response.body()
                 if (response.isSuccessful && validacion != null) {
@@ -70,7 +65,6 @@ class EstudianteViewModel : ViewModel() {
                             cargar(validacion)
                             if (error == null) onOk()
                         }
-                        "NO_COINCIDE" -> error = "Ese código no corresponde a este ID de estudiante"
                         "EXPIRADO" -> error = "El código venció. Pide uno nuevo al psicólogo."
                         "YA_USADO" -> error = "Este código ya fue utilizado."
                         else -> error = "Código no válido"
@@ -171,7 +165,6 @@ class EstudianteViewModel : ViewModel() {
     }
 
     fun reiniciar() {
-        identificador = ""
         codigo = ""
         error = null
         cargando = false

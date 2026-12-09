@@ -17,7 +17,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Psychology
@@ -36,7 +35,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -65,7 +63,7 @@ fun AccesoEstudiante(
 ) {
     val focusManager = LocalFocusManager.current
     val clipboard = LocalClipboardManager.current
-    val puedeIngresar = vm.identificador.isNotBlank() && vm.codigo.length == LONGITUD_CODIGO && !vm.cargando
+    val puedeIngresar = vm.codigo.length == LONGITUD_CODIGO && !vm.cargando
 
     Column(
         modifier = Modifier
@@ -141,31 +139,6 @@ fun AccesoEstudiante(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = AzulTitulo
-                )
-
-                OutlinedTextField(
-                    value = vm.identificador,
-                    onValueChange = { nuevo ->
-                        vm.identificador = nuevo.uppercase()
-                            .filter { it.isLetterOrDigit() || it == '-' }
-                            .take(20)
-                        vm.error = null
-                    },
-                    label = { Text("ID de estudiante") },
-                    placeholder = { Text("Ej: EST-001") },
-                    leadingIcon = { Icon(Icons.Default.Badge, contentDescription = null) },
-                    singleLine = true,
-                    enabled = !vm.cargando,
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.Characters,
-                        autoCorrectEnabled = false,
-                        imeAction = ImeAction.Next
-                    ),
-                    keyboardActions = KeyboardActions(
-                        onNext = { focusManager.moveFocus(FocusDirection.Down) }
-                    ),
-                    shape = FormaControl,
-                    modifier = Modifier.fillMaxWidth()
                 )
 
                 OutlinedTextField(

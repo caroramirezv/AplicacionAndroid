@@ -81,6 +81,12 @@ Qué agrega: tabla `alumnos` (perfil del alumno), código ligado al alumno (ID +
 y las funciones para crear/modificar/eliminar instrumentos y preguntas.
 Incluye 3 alumnos ficticios de prueba: `EST-001`, `EST-002`, `EST-003`.
 
+## Paso 3c: ACTUALIZACIÓN V3 — acceso solo con código
+
+En un proyecto existente que ya tiene V2, ejecuta únicamente `supabase/migracion_v3_codigo.sql` en SQL Editor. No ejecutes reiniciar.sql ni schema.sql de nuevo. Esta migración conserva los alumnos, evaluaciones y respuestas existentes.
+
+Para una base nueva, ejecuta schema.sql, migracion_v2.sql y migracion_v3_codigo.sql en ese orden. La versión V3 recupera el ID asociado al código en el servidor; la app lo usa internamente para iniciar, guardar y finalizar las evaluaciones. No compartas códigos con terceros: el código es la credencial de acceso.
+
 ## Cómo se cubre la rúbrica
 
 | Criterio | Dónde está |
@@ -90,7 +96,7 @@ Incluye 3 alumnos ficticios de prueba: `EST-001`, `EST-002`, `EST-003`.
 | Psicólogo crea/modifica materiales | `Instrumentos.kt` + `EditorInstrumento.kt` (instrumentos y preguntas) |
 | Asignar evaluación y generar código | `NuevaAplicacion.kt` (elige alumno registrado) |
 | Ver y analizar resultados | `Resultados.kt` + `Analisis.kt` (resumen, por pregunta, por alumno) |
-| Alumno ingresa con su código | `AccesoEstudiante.kt`: ID + código; el servidor rechaza un código de otro alumno |
+| Alumno ingresa con su código | `AccesoEstudiante.kt`: solo código; el servidor recupera el alumno asociado |
 | Alumno completa y registra respuestas | `CuestionarioEstudiante.kt` → `estudiante_guardar_respuesta` / `estudiante_finalizar` |
 | Conexión con base de datos | Supabase (Retrofit + PostgREST), todo en `data/` |
 

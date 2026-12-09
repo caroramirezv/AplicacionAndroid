@@ -203,7 +203,7 @@ fun DialogoAlumno(vm: ApplicationViewModel, inicial: Alumno?, onCerrar: () -> Un
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    "Usa datos ficticios. El alumno ingresará con su ID y el código que se le asigne.",
+                    "Usa datos ficticios. El alumno ingresará únicamente con el código que se le asigne.",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextoSecundario
                 )

@@ -190,7 +190,7 @@ fun NuevaAplicacion(vm: ApplicationViewModel, onRegistrarAlumno: () -> Unit) {
                         }
                         OutlinedButton(
                             onClick = {
-                                val mensaje = "Hola, ingresa a MPAZ PsicoEvalúa ($nombreInstrumento) con:\n• ID: ${creada.estudiante.idEstudiante}\n• Código: ${creada.codigo}"
+                                val mensaje = "Hola, ingresa a MPAZ PsicoEvalúa ($nombreInstrumento) con el código temporal: ${creada.codigo}"
                                 val intent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
                                     putExtra(Intent.EXTRA_TEXT, mensaje)
